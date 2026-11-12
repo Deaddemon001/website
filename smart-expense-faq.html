@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7BC42029JB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7BC42029JB');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help &amp; FAQ — Smart Expense Plus | Smartgem Technologies</title>
+  <meta name="description" content="Frequently asked questions about Smart Expense Plus (Smart Expense &amp; Income Tracker): offline use, SMS auto-entry, Google Drive backups, biometrics, reminders, currency, data export, and more." />
+  <link rel="icon" type="image/png" href="tab-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== FAQ PAGE SPECIFIC ===== */
+    .legal-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .legal-navbar .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .legal-navbar .logo-img { height: 38px; width: auto; }
+    .legal-navbar .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--slate-600);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+    .legal-navbar .nav-link:hover { color: var(--brand); background: var(--blue-50); }
+
+    .legal-hero {
+      background: linear-gradient(135deg, #004d40, #00695c, #1a237e);
+      color: var(--white);
+      padding: 56px 0 44px;
+    }
+    .legal-hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      color: #80cbc4;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .legal-hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+    .legal-hero p { color: #b2dfdb; max-width: 720px; }
+    .legal-hero .btn-playstore { margin-top: 20px; }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .hero-fact {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      color: #e0f2f1;
+      font-weight: 500;
+    }
+
+    .legal-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    .faq-intro {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .faq-intro p {
+      color: var(--slate-600);
+      line-height: 1.75;
+      font-size: 0.97rem;
+      margin: 0;
+    }
+    .faq-intro strong { color: #004d40; }
+
+    .faq-group { margin-bottom: 30px; }
+    .faq-group-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--slate-800);
+      margin: 0 0 12px 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .faq-group-title .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00897b, #00695c);
+      display: inline-block;
+    }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.04);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .faq-item:hover { border-color: #99f6e4; }
+    .faq-item[open] {
+      border-color: #5eead4;
+      box-shadow: 0 4px 18px rgba(0, 121, 107, .10);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--slate-800);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      line-height: 1.5;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::marker { content: ''; }
+    .faq-item summary:focus-visible {
+      outline: 2px solid #00897b;
+      outline-offset: 2px;
+      border-radius: 14px;
+    }
+    .faq-item[open] summary { color: #00695c; }
+
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e0f2f1;
+      color: #00695c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .faq-item[open] .faq-toggle { background: #00897b; color: #fff; transform: rotate(45deg); }
+
+    .faq-answer {
+      padding: 0 22px 20px;
+      margin: 0;
+      color: var(--slate-600);
+      line-height: 1.75;
+      font-size: 0.94rem;
+      border-top: 1px dashed var(--slate-200);
+      padding-top: 16px;
+    }
+    .faq-answer a { color: #00897b; font-weight: 500; }
+    .faq-answer a:hover { text-decoration: underline; }
+    .faq-answer strong { color: var(--slate-800); }
+
+    .faq-support {
+      background: linear-gradient(135deg, #004d40, #00695c);
+      border-radius: 16px;
+      padding: 32px 34px;
+      color: #fff;
+      margin-top: 12px;
+      box-shadow: 0 8px 26px rgba(0, 77, 64, .25);
+    }
+    .faq-support h2 { color: #fff; font-size: 1.3rem; margin-bottom: 8px; }
+    .faq-support p { color: #b2dfdb; line-height: 1.7; font-size: 0.95rem; margin-bottom: 18px; }
+    .faq-support-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .faq-support .btn-playstore { background: #fff; color: #004d40; border-color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+    .faq-support .btn-playstore:hover { background: #e0f2f1; color: #004d40; border-color: #e0f2f1; }
+    .faq-support .btn-mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.12);
+      border: 1.5px solid rgba(255,255,255,.28);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+    .faq-support .btn-mail:hover { background: rgba(255,255,255,.22); color: #fff; }
+
+    .faq-legal-links {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-size: 0.9rem;
+      color: var(--slate-500);
+    }
+    .faq-legal-links a { color: #00695c; font-weight: 600; }
+    .faq-legal-links a:hover { text-decoration: underline; }
+    .faq-legal-links span { color: var(--slate-300); }
+    .faq-support .faq-legal-links { color: #b2dfdb; }
+    .faq-support .faq-legal-links a { color: #e0f2f1; }
+    .faq-support .faq-legal-links a:hover { color: #fff; text-decoration: underline; }
+    .faq-support .faq-legal-links span { color: rgba(255,255,255,.4); }
+
+    @media (max-width: 600px) {
+      .legal-hero h1 { font-size: 1.7rem; }
+      .legal-navbar .nav-container { height: auto; padding: 10px 0; flex-wrap: wrap; gap: 8px; }
+      .faq-intro { padding: 22px 20px; }
+      .faq-item summary { padding: 16px 18px; }
+      .faq-answer { padding: 14px 18px 18px; }
+      .faq-support { padding: 26px 22px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need an internet connection to use this app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All core features (adding transactions, budgets, analytics, ledger, PDF export) work 100% offline. Internet is only needed for Google Drive backup and to load the AdMob banner ad."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my financial data sent to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Your transactions, categories, budgets, and notes are stored exclusively in the SQLite database on your own device. We have no servers that receive your financial data."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the SMS Auto-Entry feature send my messages anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely not. All SMS parsing happens 100% on your device. No message content — not even a single character — leaves your phone. Only financial debit/credit alerts are detected; OTPs and unrecognized messages are silently ignored."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I enabled SMS Auto-Entry but no transactions are appearing. Why?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Check that you granted the SMS permission when prompted. Also ensure the message is from your bank or UPI provider (e.g. HDFC, SBI, PhonePe, Google Pay). The app filters out OTPs and marketing messages by design."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I have multiple Google accounts on my phone. How do I know which one my backup went to?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "After your first successful backup, the Settings screen shows your authorized Gmail address and the last backup timestamp right under Upload to Google Drive. If you want to change accounts, tap the Switch button next to the badge."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I uninstall the app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your local data will be deleted with the app. If you made a Google Drive backup or downloaded a JSON backup to your storage, you can restore it after reinstalling."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this on multiple devices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Currently, the app is designed for a single device. To move data to a new phone, use the Upload to Google Drive or Download JSON Backup feature, then Restore from Backup on the new device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "The biometric lock isn't working. What should I do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ensure your device has fingerprints or face registered in Android Settings. Go to Settings → Security on your device to set up biometrics, then try again in the app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why isn't the daily reminder notification showing up?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On Android 13+, you must grant notification permission. Go to Device Settings → Apps → Smart Expense Plus → Notifications and enable them. Also, some battery-saver modes can block background alarms — ensure the app is excluded from battery optimization."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "The currency symbol changed but the numbers look the same. Is that a bug?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This is by design. The app changes the display symbol only (₹ → $, etc.) without converting exchange rates. It's useful if you prefer to record in a different currency notation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I delete all my data and start fresh?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The easiest way is to uninstall and reinstall the app. Alternatively, you can delete individual transactions by swiping left on them in the Home or All Transactions screen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I accidentally deleted a transaction. Can I get it back?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Immediately after swiping to delete, an Undo button appears at the bottom of the screen for 10 seconds. Tap it to restore the transaction. If you missed the window, you'll need to re-add it manually or restore from a backup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export my Ledger projects as PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Open any Ledger project, tap Export PDF, and you'll get a professional multi-page A4 statement. You can save it locally or share it directly via WhatsApp."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="legal-navbar">
+    <div class="container nav-container">
+      <a href="/" class="logo">
+        <img src="logo.png" alt="Smartgem Technologies" class="logo-img" />
+      </a>
+      <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+        <a href="/smart-expense-privacy-policy.html" class="nav-link">Privacy Policy</a>
+        <a href="/smart-expense-terms.html" class="nav-link">Terms</a>
+        <a href="/" class="nav-link">← Back to Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="legal-hero">
+    <div class="container">
+      <div class="badge">💬 Help Center</div>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about Smart Expense Plus — the 100% offline expense and income tracker by Smartgem Technologies.</p>
+      <div class="hero-facts">
+        <span class="hero-fact">Version 1.0.6</span>
+        <span class="hero-fact">Android 7.0+</span>
+        <span class="hero-fact">100% Offline</span>
+        <span class="hero-fact">Free · Ad-supported</span>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.smartcalc.expense&amp;hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-playstore">
+        <svg viewBox="0 0 24 24" class="btn-icon" style="width:17px;height:17px;" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3.609 1.814L13.793 12 3.61 22.186A2.25 2.25 0 0 1 3 20.625V3.375c0-.622.253-1.185.609-1.561z" fill="#00E5FF"/>
+          <path d="M17.207 8.586l-3.414 3.414 3.414 3.414 3.864-2.208a1.417 1.417 0 0 0 0-2.412L17.207 8.586z" fill="#FFD600"/>
+          <path d="M3.609 1.814l10.184 10.186 3.414-3.414L5.437.942a1.868 1.868 0 0 0-1.828.872z" fill="#00E676"/>
+          <path d="M13.793 12L3.61 22.186c.518.552 1.309.845 1.827.551l11.77-6.723-3.414-3.414z" fill="#FF3D00"/>
+        </svg>
+        Get it on Google Play
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <main>
+    <div class="legal-container">
+
+      <div class="faq-intro">
+        <p><strong>Welcome to Smart Expense Plus.</strong> On first launch you'll see a Privacy &amp; Terms consent screen — read both documents, check both boxes, and tap <strong>Accept &amp; Continue</strong>. You only need to do this once. Browse the questions below for help with offline use, SMS auto-entry, backups, security, and more.</p>
+      </div>
+
+      <!-- Getting started & privacy -->
+      <section class="faq-group">
+        <h2 class="faq-group-title"><span class="dot"></span> Getting Started &amp; Privacy</h2>
+        <div class="faq-list">
+
+          <details class="faq-item">
+            <summary>Do I need an internet connection to use this app?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">No. All core features (adding transactions, budgets, analytics, ledger, PDF export) work 100% offline. Internet is only needed for Google Drive backup and to load the AdMob banner ad.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is my financial data sent to any server?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">No. Your transactions, categories, budgets, and notes are stored exclusively in the SQLite database on your own device. We have no servers that receive your financial data.</p>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- SMS auto-entry -->
+      <section class="faq-group">
+        <h2 class="faq-group-title"><span class="dot"></span> SMS Auto-Entry</h2>
+        <div class="faq-list">
+
+          <details class="faq-item">
+            <summary>Does the SMS Auto-Entry feature send my messages anywhere?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Absolutely not. All SMS parsing happens 100% on your device. No message content — not even a single character — leaves your phone. Only financial debit/credit alerts are detected; OTPs and unrecognized messages are silently ignored.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>I enabled SMS Auto-Entry but no transactions are appearing. Why?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Check that you granted the SMS permission when prompted. Also ensure the message is from your bank or UPI provider (e.g. HDFC, SBI, PhonePe, Google Pay). The app filters out OTPs and marketing messages by design.</p>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- Backups, data & devices -->
+      <section class="faq-group">
+        <h2 class="faq-group-title"><span class="dot"></span> Backups, Data &amp; Devices</h2>
+        <div class="faq-list">
+
+          <details class="faq-item">
+            <summary>I have multiple Google accounts on my phone. How do I know which one my backup went to?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">After your first successful backup, the <strong>Settings screen shows your authorized Gmail address</strong> (e.g. <code>user@gmail.com</code>) and the last backup timestamp right under "Upload to Google Drive". If you want to change accounts, tap the <strong>Switch</strong> button next to the badge.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if I uninstall the app?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Your local data will be deleted with the app. If you made a Google Drive backup or downloaded a JSON backup to your storage, you can restore it after reinstalling.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I use this on multiple devices?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Currently, the app is designed for a single device. To move data to a new phone, use the <strong>Upload to Google Drive</strong> or <strong>Download JSON Backup</strong> feature, then <strong>Restore from Backup</strong> on the new device.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I delete all my data and start fresh?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">The easiest way is to uninstall and reinstall the app. Alternatively, you can delete individual transactions by swiping left on them in the Home or All Transactions screen.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>I accidentally deleted a transaction. Can I get it back?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Yes! Immediately after swiping to delete, an <strong>Undo</strong> button appears at the bottom of the screen for 10 seconds. Tap it to restore the transaction. If you missed the window, you'll need to re-add it manually or restore from a backup.</p>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- Security, reminders & settings -->
+      <section class="faq-group">
+        <h2 class="faq-group-title"><span class="dot"></span> Security, Reminders &amp; Settings</h2>
+        <div class="faq-list">
+
+          <details class="faq-item">
+            <summary>The biometric lock isn't working. What should I do?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Ensure your device has fingerprints or face registered in Android Settings. Go to <strong>Settings → Security</strong> on your device to set up biometrics, then try again in the app.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why isn't the daily reminder notification showing up?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">On Android 13+, you must grant notification permission. Go to <strong>Device Settings → Apps → Smart Expense Plus → Notifications</strong> and enable them. Also, some battery-saver modes can block background alarms — ensure the app is excluded from battery optimization.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>The currency symbol changed but the numbers look the same. Is that a bug?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">This is by design. The app changes the display symbol only (₹ → $, etc.) without converting exchange rates. It's useful if you prefer to record in a different currency notation.</p>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- Ledger & exports -->
+      <section class="faq-group">
+        <h2 class="faq-group-title"><span class="dot"></span> Ledger &amp; Exports</h2>
+        <div class="faq-list">
+
+          <details class="faq-item">
+            <summary>Can I export my Ledger projects as PDF?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p class="faq-answer">Yes. Open any Ledger project, tap <strong>Export PDF</strong>, and you'll get a professional multi-page A4 statement. You can save it locally or share it directly via WhatsApp.</p>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- Support CTA -->
+      <section class="faq-support">
+        <h2>Still need help?</h2>
+        <p>Having trouble or found a bug? We'd love to hear from you. Send us an email and we'll get back to you as soon as possible — or leave a review on Google Play to help other users discover the app.</p>
+        <div class="faq-support-actions">
+          <a href="mailto:support@smartgemtech.in?subject=Smart%20Expense%20Plus%20Support" class="btn-mail">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email Support
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.smartcalc.expense&amp;hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-playstore">
+            <svg viewBox="0 0 24 24" class="btn-icon" style="width:17px;height:17px;" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3.609 1.814L13.793 12 3.61 22.186A2.25 2.25 0 0 1 3 20.625V3.375c0-.622.253-1.185.609-1.561z" fill="#00E5FF"/>
+              <path d="M17.207 8.586l-3.414 3.414 3.414 3.414 3.864-2.208a1.417 1.417 0 0 0 0-2.412L17.207 8.586z" fill="#FFD600"/>
+              <path d="M3.609 1.814l10.184 10.186 3.414-3.414L5.437.942a1.868 1.868 0 0 0-1.828.872z" fill="#00E676"/>
+              <path d="M13.793 12L3.61 22.186c.518.552 1.309.845 1.827.551l11.77-6.723-3.414-3.414z" fill="#FF3D00"/>
+            </svg>
+            Rate us on Google Play
+          </a>
+        </div>
+        <div class="faq-legal-links">
+          <a href="/smart-expense-privacy-policy.html">Privacy Policy</a>
+          <span>•</span>
+          <a href="/smart-expense-terms.html">Terms &amp; Conditions</a>
+          <span>•</span>
+          <a href="https://www.smartgemtech.in" target="_blank" rel="noopener noreferrer">smartgemtech.in</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="/" class="logo footer-logo">
+          <img src="logo.png" alt="Smartgem Technologies" class="logo-img logo-img-footer" />
+        </a>
+        <p class="footer-tagline">Your trusted tech partner for networking, CCTV, software development, data outsourcing, image editing, and internet services in Salem District.</p>
+        <div class="footer-contact-links">
+          <a href="mailto:smartgemtech@gmail.com">smartgemtech@gmail.com</a>
+          <a href="tel:+918300474741">+91 83004 74741</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h4 class="footer-heading">Services</h4>
+        <ul class="footer-links">
+          <li><a href="/#services">Data Entry &amp; BPO</a></li>
+          <li><a href="/#services">Image Editing</a></li>
+          <li><a href="/#tech-services">Network Support</a></li>
+          <li><a href="/#tech-services">CCTV Installation</a></li>
+          <li><a href="/#software">Software Dev</a></li>
+          <li><a href="/#internet">Internet Plans</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4 class="footer-heading">STech Cable Bill</h4>
+        <ul class="footer-links">
+          <li><a href="https://play.google.com/store/apps/details?id=com.stech.cablebilling" target="_blank" rel="noopener noreferrer">Google Play Store ↗</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4 class="footer-heading">Smart Expense Plus</h4>
+        <ul class="footer-links">
+          <li><a href="https://play.google.com/store/apps/details?id=com.smartcalc.expense&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Play Store ↗</a></li>
+          <li><a href="/smart-expense-faq.html">Help &amp; FAQ</a></li>
+          <li><a href="/smart-expense-privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="/smart-expense-terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4 class="footer-heading">Coverage</h4>
+        <ul class="footer-links">
+          <li><a href="/#coverage">Mettur Dam</a></li>
+          <li><a href="/#coverage">Mecheri</a></li>
+          <li><a href="/#coverage">Jalakandapuram</a></li>
+          <li><a href="/#coverage">Muniyampatti</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tech-services">Tech &amp; Network</a></li>
+          <li><a href="/#software">Software</a></li>
+          <li><a href="/#services">Outsourcing &amp; Services</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 Smartgem Technologies. All rights reserved.</p>
+        <p>Salem District, Tamil Nadu, India</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
