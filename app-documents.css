@@ -1,0 +1,163 @@
+.app-document {
+  --document-accent: var(--blue-900);
+  --document-tint: var(--blue-50);
+  background: var(--slate-50);
+}
+.app-document-expense {
+  --document-accent: #004d40;
+  --document-tint: #edf8f6;
+}
+.document-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-200);
+}
+.document-nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-block: 12px;
+}
+.document-nav .logo img { width: auto; height: 34px; }
+.document-nav a:not(.logo) {
+  color: var(--document-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.document-shell {
+  max-width: 920px;
+  margin-inline: auto;
+  padding: clamp(16px, 5vw, 56px) clamp(12px, 4vw, 32px);
+}
+.document-sheet {
+  --document-inset: clamp(16px, 5vw, 44px);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.document-heading {
+  padding: var(--document-inset);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--document-tint);
+}
+.document-app {
+  color: var(--document-accent);
+  font-weight: 700;
+}
+.document-heading h1 {
+  margin: 4px 0 18px;
+  color: var(--slate-900);
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  line-height: 1.15;
+}
+.document-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.document-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  background: var(--slate-100);
+}
+.document-switch a {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--slate-700);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.document-switch a:hover,
+.document-switch a[aria-current="page"] {
+  color: var(--document-accent);
+  background: var(--white);
+}
+.document-switch a[aria-current="page"] { box-shadow: var(--shadow-sm); }
+.document-links > a {
+  color: var(--document-accent);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.document-nav a:focus-visible,
+.document-sheet a:focus-visible {
+  outline: 2px solid var(--document-accent);
+  outline-offset: 2px;
+}
+.document-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 16px var(--document-inset);
+  border-block: 1px solid var(--slate-200);
+  font-size: 0.88rem;
+}
+.document-meta dt { color: var(--slate-600); }
+.document-meta dd {
+  color: var(--slate-900);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.document-body {
+  padding: clamp(22px, 4vw, 36px) var(--document-inset);
+  color: var(--slate-700);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.document-body h2 {
+  color: var(--slate-900);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.document-body :is(p, ul, ol, div) + h2 { margin-top: 26px; }
+.document-body h2 .icon { margin-inline-end: 6px; }
+.document-body :is(p, ul, ol) + :is(p, ul, ol) { margin-top: 10px; }
+.document-body :is(ul, ol) { padding-inline-start: 1.3em; }
+.document-body li + li { margin-top: 5px; }
+.document-body a {
+  color: var(--document-accent);
+  text-decoration: underline;
+}
+.document-body .legal-card + .legal-card,
+.document-body hr {
+  border: 0;
+  border-top: 1px solid var(--slate-200);
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.document-body hr { padding: 0; margin-bottom: 24px; }
+.document-body :is(.highlight-box, .warning-box, .legal-contact) {
+  margin-block: 14px;
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--document-accent);
+  border-radius: var(--radius-sm);
+  background: var(--document-tint);
+}
+.document-body .warning-box {
+  border-color: #b45309;
+  background: #fff7ed;
+}
+.document-body .document-table { overflow-x: auto; }
+.document-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 12px;
+  font-size: 0.88rem;
+}
+.document-body :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+  padding: 8px;
+  border-bottom: 1px solid var(--slate-200);
+  overflow-wrap: anywhere;
+}
+.document-body th { background: var(--document-tint); }

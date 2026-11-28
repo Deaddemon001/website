@@ -18,246 +18,237 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="/app-legal.css" />
+  <link rel="stylesheet" href="/app-documents.css" />
 </head>
-<body>
-
-  <header class="legal-navbar">
-    <div class="container nav-container">
-      <a href="/" class="logo">
-        <img src="/logo.png" alt="Smartgem Technologies" class="logo-img" />
-      </a>
-      <nav class="legal-nav-links" aria-label="Smart Expense Plus">
-        <a href="/software.html#project-smart-expense" class="nav-link">Back to app</a>
-        <a href="/smart-expense-terms.html" class="nav-link">Terms and Conditions</a>
-        <a href="/smart-expense-faq.html" class="nav-link">FAQ</a>
-      </nav>
+<body class="app-document app-document-expense">
+  <header class="document-nav">
+    <div class="container">
+      <a href="/" class="logo"><img src="/logo.png" alt="Smartgem Technologies" /></a>
+      <a href="/software.html#project-smart-expense">← Back to app</a>
     </div>
   </header>
 
-  <main>
-    <header class="legal-hero">
-      <div class="container">
-        <h1>Privacy Policy</h1>
-        <p>Smart Expense Plus for Android by Smartgem Technologies</p>
-        <a href="https://play.google.com/store/apps/details?id=com.smartcalc.expense&amp;hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-playstore">
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="btn-icon" style="width:17px;height:17px;" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3.609 1.814L13.793 12 3.61 22.186A2.25 2.25 0 0 1 3 20.625V3.375c0-.622.253-1.185.609-1.561z" fill="#00E5FF"/>
-            <path d="M17.207 8.586l-3.414 3.414 3.414 3.414 3.864-2.208a1.417 1.417 0 0 0 0-2.412L17.207 8.586z" fill="#FFD600"/>
-            <path d="M3.609 1.814l10.184 10.186 3.414-3.414L5.437.942a1.868 1.868 0 0 0-1.828.872z" fill="#00E676"/>
-            <path d="M13.793 12L3.61 22.186c.518.552 1.309.845 1.827.551l11.77-6.723-3.414-3.414z" fill="#FF3D00"/>
-          </svg>
-          Available on Google Play
-        </a>
-      </div>
-    </header>
-
-    <div class="legal-container">
-      <!-- Meta -->
-      <div class="legal-meta">
-        <div class="legal-meta-item"><strong>Last Updated</strong><time datetime="2026-11-12">November 12, 2026</time></div>
-        <div class="legal-meta-item"><strong>Effective Date</strong><time datetime="2026-11-12">November 12, 2026</time></div>
-        <div class="legal-meta-item"><strong>App Version</strong>1.0.6</div>
-        <div class="legal-meta-item"><strong>Package ID</strong>com.smartcalc.expense</div>
-        <div class="legal-meta-item"><strong>Platform</strong>Android 7.0+</div>
-      </div>
-
-      <!-- Section 1 -->
-      <div class="legal-card">
-        <h2><span class="icon">🛡️</span> 1. Introduction &amp; Core Philosophy</h2>
-        <p>Welcome to <strong>Smart Expense Plus</strong> — also published as <strong>Smart Expense &amp; Income Tracker</strong> ("we", "our", or "the App"), developed by <strong>Smartgem Technologies</strong>. We believe your personal financial records belong strictly to you.</p>
-        <div class="highlight-box">
-          <p><strong>Privacy-First, 100% Offline Architecture:</strong> We do not operate remote databases or user telemetry clouds that ingest your income, expenses, accounts, budgets, or balances. Your financial data is stored exclusively on your own device — never on our servers.</p>
+  <main class="document-shell">
+    <article class="document-sheet" aria-labelledby="document-title">
+      <header class="document-heading">
+        <p class="document-app">Smart Expense Plus</p>
+        <h1 id="document-title">Privacy Policy</h1>
+        <div class="document-links">
+          <nav class="document-switch" aria-label="Smart Expense Plus legal documents">
+            <a href="/smart-expense-privacy-policy.html" aria-current="page">Privacy Policy</a>
+            <a href="/smart-expense-terms.html">Terms &amp; Conditions</a>
+          </nav>
+            <a href="/smart-expense-faq.html">FAQ</a>
+            <a href="https://play.google.com/store/apps/details?id=com.smartcalc.expense&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Play</a>
         </div>
-        <p>This Privacy Policy explains how our App handles your information, what data stays local, and what minimal data third-party services (Google AdMob, Google Drive) may process on your behalf.</p>
-        <p>The App is distributed through <strong>Google Play</strong> at <a href="https://play.google.com/store/apps/details?id=com.smartcalc.expense&amp;hl=en" target="_blank" rel="noopener noreferrer">play.google.com/store/apps/details?id=com.smartcalc.expense</a>. Downloads, installs, and updates are also subject to Google Play's own terms and policies.</p>
-      </div>
+      </header>
 
-      <!-- Section 2 -->
-      <div class="legal-card">
-        <h2><span class="icon">🚫</span> 2. Information We Do NOT Collect</h2>
-        <ul>
-          <li><strong>No Financial Data Transmission:</strong> We do not collect, transmit, sell, or rent your transaction titles, income amounts, expense figures, account names, category allocations, budget limits, or notes.</li>
-          <li><strong>No User Accounts:</strong> You do not need to register, create an account, or link social logins to use the App. There is no sign-up form, no email required.</li>
-          <li><strong>No Banking Credentials:</strong> The App does not connect to Open Banking APIs, Plaid, or any financial aggregator service. All inputs are entered locally by you.</li>
-          <li><strong>No Crash Analytics or User Telemetry:</strong> We do not embed third-party crash reporting SDKs (such as Firebase Crashlytics) that upload device diagnostics to external servers.</li>
-        </ul>
-      </div>
+      <dl class="document-meta">
+          <div><dt>Last updated</dt><dd><time datetime="2026-11-12">November 12, 2026</time></dd></div>
+          <div><dt>Package ID</dt><dd><code>com.smartcalc.expense</code></dd></div>
+          <div><dt>Effective Date</dt><dd><time datetime="2026-11-12">November 12, 2026</time></dd></div>
+          <div><dt>App Version</dt><dd>1.0.6</dd></div>
+          <div><dt>Platform</dt><dd>Android 7.0+</dd></div>
+      </dl>
 
-      <!-- Section 3 -->
-      <div class="legal-card">
-        <h2><span class="icon">📱</span> 3. Data Stored Locally On Your Device</h2>
-        <p>All information created while using the App is saved strictly in local application sandboxes on your device:</p>
-        <ul>
-          <li><strong>Transactions &amp; Categories:</strong> Stored locally in an SQLite Room Database at <code>/data/data/com.smartcalc.expense/databases/expense_database</code>. This path is only accessible by the App and protected by Android's application sandbox.</li>
-          <li><strong>Budgets, Subscriptions &amp; Projects:</strong> Stored locally on device in the same Room database, including your Project Ledger entries and Profit &amp; Loss data.</li>
-          <li><strong>Preferences:</strong> Display currency, terms consent status, biometric lock preference, and notification settings are saved in local Android <code>SharedPreferences</code> — not transmitted anywhere.</li>
-        </ul>
-        <div class="highlight-box">
-          <p><strong>No internet connection is required</strong> to record transactions, view analytics, manage budgets, or export data. The App is fully functional offline.</p>
+      <div class="document-body">
+        <!-- Section 1 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">🛡️</span> 1. Introduction &amp; Core Philosophy</h2>
+          <p>Welcome to <strong>Smart Expense Plus</strong> — also published as <strong>Smart Expense &amp; Income Tracker</strong> ("we", "our", or "the App"), developed by <strong>Smartgem Technologies</strong>. We believe your personal financial records belong strictly to you.</p>
+          <div class="highlight-box">
+            <p><strong>Privacy-First, 100% Offline Architecture:</strong> We do not operate remote databases or user telemetry clouds that ingest your income, expenses, accounts, budgets, or balances. Your financial data is stored exclusively on your own device — never on our servers.</p>
+          </div>
+          <p>This Privacy Policy explains how our App handles your information, what data stays local, and what minimal data third-party services (Google AdMob, Google Drive) may process on your behalf.</p>
+          <p>The App is distributed through <strong>Google Play</strong> at <a href="https://play.google.com/store/apps/details?id=com.smartcalc.expense&amp;hl=en" target="_blank" rel="noopener noreferrer">play.google.com/store/apps/details?id=com.smartcalc.expense</a>. Downloads, installs, and updates are also subject to Google Play's own terms and policies.</p>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">🚫</span> 2. Information We Do NOT Collect</h2>
+          <ul>
+            <li><strong>No Financial Data Transmission:</strong> We do not collect, transmit, sell, or rent your transaction titles, income amounts, expense figures, account names, category allocations, budget limits, or notes.</li>
+            <li><strong>No User Accounts:</strong> You do not need to register, create an account, or link social logins to use the App. There is no sign-up form, no email required.</li>
+            <li><strong>No Banking Credentials:</strong> The App does not connect to Open Banking APIs, Plaid, or any financial aggregator service. All inputs are entered locally by you.</li>
+            <li><strong>No Crash Analytics or User Telemetry:</strong> We do not embed third-party crash reporting SDKs (such as Firebase Crashlytics) that upload device diagnostics to external servers.</li>
+          </ul>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">📱</span> 3. Data Stored Locally On Your Device</h2>
+          <p>All information created while using the App is saved strictly in local application sandboxes on your device:</p>
+          <ul>
+            <li><strong>Transactions &amp; Categories:</strong> Stored locally in an SQLite Room Database at <code>/data/data/com.smartcalc.expense/databases/expense_database</code>. This path is only accessible by the App and protected by Android's application sandbox.</li>
+            <li><strong>Budgets, Subscriptions &amp; Projects:</strong> Stored locally on device in the same Room database, including your Project Ledger entries and Profit &amp; Loss data.</li>
+            <li><strong>Preferences:</strong> Display currency, terms consent status, biometric lock preference, and notification settings are saved in local Android <code>SharedPreferences</code> — not transmitted anywhere.</li>
+          </ul>
+          <div class="highlight-box">
+            <p><strong>No internet connection is required</strong> to record transactions, view analytics, manage budgets, or export data. The App is fully functional offline.</p>
+          </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">🔒</span> 4. Biometric Security &amp; Hardware Enclaves</h2>
+          <p>If you choose to enable the <strong>Biometric App Lock</strong>:</p>
+          <ul>
+            <li>Authentication is handled exclusively by your Android device's hardware security module (Keymaster / Keystore / Secure Enclave) via the official AndroidX <code>BiometricPrompt</code> API.</li>
+            <li>The App <strong>never</strong> captures, views, processes, or stores your fingerprint scan, facial geometry, or screen PIN. The operating system returns only a cryptographic pass/fail verification token.</li>
+            <li>The App automatically locks itself when you switch to the background (after a short grace period), protecting your data on shared devices.</li>
+          </ul>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">✉️</span> 5. SMS Auto-Entry (Optional, 100% On-Device)</h2>
+          <p>The App includes an optional <strong>SMS Auto-Entry</strong> feature that detects bank and UPI debit/credit alerts in real time so you don't have to type every transaction manually:</p>
+          <ul>
+            <li><strong>Strictly On-Device:</strong> All SMS parsing is performed exclusively on your device using local pattern matching. No SMS content is transmitted to any server, database, or third party — including Smartgem Technologies.</li>
+            <li><strong>OTPs &amp; Spam Filtered:</strong> One-time passwords (OTPs), promotional messages, and unrecognized message formats are silently ignored and never displayed or stored.</li>
+            <li><strong>Full User Control:</strong> A <strong>Pending Review Queue</strong> is shown on the Home screen for each detected transaction. You must explicitly tap <strong>Approve (✓)</strong> to record it or <strong>Dismiss (✕)</strong> to discard it. No transaction is added automatically without your action.</li>
+            <li><strong>Permission:</strong> The <code>RECEIVE_SMS</code> and <code>READ_SMS</code> Android permissions are requested only if you enable this feature. You can disable SMS Auto-Entry at any time in <strong>Settings → SMS Auto-Detection</strong>.</li>
+            <li><strong>Google Play Compliance:</strong> The App declares SMS permissions for the sole purpose of automated financial transaction data entry. No SMS data is uploaded, shared, or stored beyond the local Room database on your device.</li>
+          </ul>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">☁️</span> 6. Optional Google Drive Cloud Backup</h2>
+          <p>The App offers an optional feature to back up an encrypted database snapshot to your personal Google Drive account:</p>
+          <ul>
+            <li><strong>User-Initiated Only:</strong> The backup upload happens exclusively when you tap <strong>Upload to Google Drive</strong> in Settings. There is no automatic background syncing.</li>
+            <li><strong>Authorized Account Display:</strong> The Settings screen shows the Gmail address currently authorized for backup (e.g. <code>user@gmail.com</code>) along with the last upload timestamp (e.g. <em>Last uploaded: 12 Nov, 02:30 PM</em>), so you always know exactly where your backup is stored. Tap <strong>Switch</strong> at any time to choose a different Google account.</li>
+            <li><strong>Scoped Access:</strong> The App requests Google OAuth permission scoped to <code>drive.file</code> — which only allows the App to access files it creates. It cannot read or manage your other Google Drive files or folders.</li>
+            <li><strong>We Have No Access:</strong> The backup file is uploaded directly from your device to your own Google Drive account. Smartgem Technologies does not receive, store, or inspect your backup files or your Google account credentials.</li>
+            <li><strong>Your Drive, Your Rules:</strong> You can delete the backup file from your Drive at any time. Once stored in your Google Drive, the file is subject to <strong>Google's</strong> terms and privacy policy — see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>.</li>
+          </ul>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">📢</span> 7. Third-Party Services &amp; Advertising (Google AdMob)</h2>
+          <p>The App displays a non-intrusive banner advertisement at the bottom of the screen, provided by <strong>Google Mobile Ads (AdMob)</strong>, to support free access to the app. The Google Play listing for Smart Expense Plus is marked <strong>"Contains ads"</strong>.</p>
+          <ul>
+            <li><strong>Data processed by AdMob:</strong> Google AdMob may collect and process device identifiers (Android Advertising ID), IP addresses, coarse device model, operating system version, and ad interaction data for serving ads, measuring impressions, and preventing fraud.</li>
+            <li><strong>Privacy Policy:</strong> Governed by Google's Privacy Policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a>.</li>
+            <li><strong>Your Financial Data is Never Shared:</strong> Your transactions, budgets, income figures, and expense records stored locally are <strong>never</strong> shared with or accessed by Google AdMob or any third-party advertiser.</li>
+            <li><strong>Offline Mode:</strong> If you use the App without an internet connection, ad requests fail gracefully and the App remains 100% functional.</li>
+          </ul>
+        </div>
+
+        <!-- Section 8 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">🔔</span> 8. Daily Reminder Notifications</h2>
+          <p>The App can send optional daily notifications at <strong>8:00 AM</strong> and <strong>6:00 PM</strong> to remind you to log your daily transactions. These notifications:</p>
+          <ul>
+            <li>Are <strong>generated entirely on your device</strong> using Android's AlarmManager and do not involve any external servers.</li>
+            <li>Contain generic text only and never display or expose your balances, transactions, or other financial data.</li>
+            <li>Can be disabled at any time via <strong>Device Settings → Apps → Smart Expense Plus → Notifications</strong> or the App's own settings.</li>
+            <li>Survive device reboots (the schedule is restored automatically by a BootReceiver).</li>
+          </ul>
+        </div>
+
+        <!-- Section 9 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">📤</span> 9. Data Export &amp; Local Backups</h2>
+          <p>The App includes tools allowing you to:</p>
+          <ul>
+            <li>Export your transactions to a standard CSV spreadsheet (compatible with Microsoft Excel and Google Sheets).</li>
+            <li>Generate a local encrypted JSON database snapshot saved to your device storage.</li>
+            <li>Restore a previous JSON backup from your local file storage.</li>
+            <li>Export Project Ledger statements as multi-page PDF files and share them via WhatsApp or save them locally.</li>
+          </ul>
+          <p>Any file exported or shared is initiated solely by your explicit command. We have no access to exported files once they leave the App's sandbox.</p>
+        </div>
+
+        <!-- Section 10 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">🔐</span> 10. Device Permissions</h2>
+          <p>The App requests the following minimal permissions:</p>
+          <div class="document-table">
+            <table class="perms-table">
+              <thead>
+                <tr><th>Permission</th><th>Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>INTERNET</code></td>
+                  <td>Required for loading Google AdMob banner advertisements and for uploading Drive backups when you initiate one.</td>
+                </tr>
+                <tr>
+                  <td><code>ACCESS_NETWORK_STATE</code></td>
+                  <td>Required to verify network availability before attempting ad loads or Drive uploads.</td>
+                </tr>
+                <tr>
+                  <td><code>USE_BIOMETRIC</code> &amp; <code>USE_FINGERPRINT</code></td>
+                  <td>Required to invoke the local hardware biometric unlock prompt. No biometric data is captured or stored by the App.</td>
+                </tr>
+                <tr>
+                  <td><code>POST_NOTIFICATIONS</code> (Android 13+)</td>
+                  <td>Required to display daily reminder notifications at 8 AM and 6 PM. Requested at first launch; can be denied without affecting core functionality.</td>
+                </tr>
+                <tr>
+                  <td><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code></td>
+                  <td>Required to schedule daily reminders at precise times using Android's AlarmManager API.</td>
+                </tr>
+                <tr>
+                  <td><code>RECEIVE_BOOT_COMPLETED</code></td>
+                  <td>Required to restore the daily reminder alarm schedule after the device reboots, ensuring you don't miss reminders.</td>
+                </tr>
+                <tr>
+                  <td><code>RECEIVE_SMS</code> &amp; <code>READ_SMS</code> <em>(only if SMS Auto-Entry is enabled)</em></td>
+                  <td>Used exclusively for detecting bank and UPI debit/credit alerts on-device. All parsing is local; no SMS content is transmitted anywhere.</td>
+                </tr>
+                <tr>
+                  <td>Google Sign-In (Play Services OAuth)</td>
+                  <td>To let you select a Google account for the optional Drive backup feature. Only the <code>drive.file</code> scope is requested.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 11 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">👶</span> 11. Children's Privacy</h2>
+          <p>The App is suitable for general audiences (Everyone / PEGI 3) and does not knowingly collect personally identifiable information from children under the age of 13 (or the applicable minimum age in your jurisdiction).</p>
+        </div>
+
+        <!-- Section 12 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">✅</span> 12. Your Choices &amp; Rights</h2>
+          <ul>
+            <li><strong>Export your data:</strong> You can export a CSV or JSON backup at any time from Settings.</li>
+            <li><strong>Delete data:</strong> Deleting individual transactions removes them permanently. Uninstalling the App deletes all locally stored data (except any Google Drive backup file you uploaded yourself).</li>
+            <li><strong>Disable SMS Auto-Entry:</strong> Turn the feature off at any time in Settings → SMS Auto-Detection; the SMS permissions are then no longer used by the App.</li>
+            <li><strong>Disable notifications:</strong> Manage notification permission via your device's app settings.</li>
+            <li><strong>Revoke Drive access:</strong> You can revoke the App's Google Drive OAuth access at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>.</li>
+          </ul>
+          <p>Where applicable under data protection law, you have the right to access, correct, and delete the personal information stored in the App.</p>
+        </div>
+
+        <!-- Section 13 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">🔄</span> 13. Changes to This Privacy Policy</h2>
+          <p>We may periodically update this Privacy Policy to reflect new features or legal requirements. Any updates will be reflected on this page with a revised "Last Updated" date. Your continued use of the App following changes indicates your acceptance of the updated policy.</p>
+        </div>
+
+        <!-- Section 14 -->
+        <div class="legal-card">
+          <h2><span class="icon" aria-hidden="true">📬</span> 14. Contact Us</h2>
+          <p>For questions, feedback, or support regarding this Privacy Policy or how the App handles data:</p>
+          <div class="legal-contact">
+            <h3>Smartgem Technologies</h3>
+            <p>Email: <a href="mailto:support@smartgemtech.in">support@smartgemtech.in</a></p>
+            <p>Website: <a href="https://www.smartgemtech.in" target="_blank" rel="noopener noreferrer">https://www.smartgemtech.in</a></p>
+            <p>D.no 179/2, Mariyamman Kovil Street, Thottilpatty, Veerakalpudhur, Salem, Tamil Nadu 636403, India</p>
+            <p>Phone: <a href="tel:+918300474741">+91 83004 74741</a></p>
+          </div>
+          <p style="margin-top:16px;font-size:0.88rem;color:var(--slate-400);"><em>This document is provided in English. The English version governs in all cases.</em></p>
         </div>
       </div>
-
-      <!-- Section 4 -->
-      <div class="legal-card">
-        <h2><span class="icon">🔒</span> 4. Biometric Security &amp; Hardware Enclaves</h2>
-        <p>If you choose to enable the <strong>Biometric App Lock</strong>:</p>
-        <ul>
-          <li>Authentication is handled exclusively by your Android device's hardware security module (Keymaster / Keystore / Secure Enclave) via the official AndroidX <code>BiometricPrompt</code> API.</li>
-          <li>The App <strong>never</strong> captures, views, processes, or stores your fingerprint scan, facial geometry, or screen PIN. The operating system returns only a cryptographic pass/fail verification token.</li>
-          <li>The App automatically locks itself when you switch to the background (after a short grace period), protecting your data on shared devices.</li>
-        </ul>
-      </div>
-
-      <!-- Section 5 -->
-      <div class="legal-card">
-        <h2><span class="icon">✉️</span> 5. SMS Auto-Entry (Optional, 100% On-Device)</h2>
-        <p>The App includes an optional <strong>SMS Auto-Entry</strong> feature that detects bank and UPI debit/credit alerts in real time so you don't have to type every transaction manually:</p>
-        <ul>
-          <li><strong>Strictly On-Device:</strong> All SMS parsing is performed exclusively on your device using local pattern matching. No SMS content is transmitted to any server, database, or third party — including Smartgem Technologies.</li>
-          <li><strong>OTPs &amp; Spam Filtered:</strong> One-time passwords (OTPs), promotional messages, and unrecognized message formats are silently ignored and never displayed or stored.</li>
-          <li><strong>Full User Control:</strong> A <strong>Pending Review Queue</strong> is shown on the Home screen for each detected transaction. You must explicitly tap <strong>Approve (✓)</strong> to record it or <strong>Dismiss (✕)</strong> to discard it. No transaction is added automatically without your action.</li>
-          <li><strong>Permission:</strong> The <code>RECEIVE_SMS</code> and <code>READ_SMS</code> Android permissions are requested only if you enable this feature. You can disable SMS Auto-Entry at any time in <strong>Settings → SMS Auto-Detection</strong>.</li>
-          <li><strong>Google Play Compliance:</strong> The App declares SMS permissions for the sole purpose of automated financial transaction data entry. No SMS data is uploaded, shared, or stored beyond the local Room database on your device.</li>
-        </ul>
-      </div>
-
-      <!-- Section 6 -->
-      <div class="legal-card">
-        <h2><span class="icon">☁️</span> 6. Optional Google Drive Cloud Backup</h2>
-        <p>The App offers an optional feature to back up an encrypted database snapshot to your personal Google Drive account:</p>
-        <ul>
-          <li><strong>User-Initiated Only:</strong> The backup upload happens exclusively when you tap <strong>Upload to Google Drive</strong> in Settings. There is no automatic background syncing.</li>
-          <li><strong>Authorized Account Display:</strong> The Settings screen shows the Gmail address currently authorized for backup (e.g. <code>user@gmail.com</code>) along with the last upload timestamp (e.g. <em>Last uploaded: 12 Nov, 02:30 PM</em>), so you always know exactly where your backup is stored. Tap <strong>Switch</strong> at any time to choose a different Google account.</li>
-          <li><strong>Scoped Access:</strong> The App requests Google OAuth permission scoped to <code>drive.file</code> — which only allows the App to access files it creates. It cannot read or manage your other Google Drive files or folders.</li>
-          <li><strong>We Have No Access:</strong> The backup file is uploaded directly from your device to your own Google Drive account. Smartgem Technologies does not receive, store, or inspect your backup files or your Google account credentials.</li>
-          <li><strong>Your Drive, Your Rules:</strong> You can delete the backup file from your Drive at any time. Once stored in your Google Drive, the file is subject to <strong>Google's</strong> terms and privacy policy — see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>.</li>
-        </ul>
-      </div>
-
-      <!-- Section 7 -->
-      <div class="legal-card">
-        <h2><span class="icon">📢</span> 7. Third-Party Services &amp; Advertising (Google AdMob)</h2>
-        <p>The App displays a non-intrusive banner advertisement at the bottom of the screen, provided by <strong>Google Mobile Ads (AdMob)</strong>, to support free access to the app. The Google Play listing for Smart Expense Plus is marked <strong>"Contains ads"</strong>.</p>
-        <ul>
-          <li><strong>Data processed by AdMob:</strong> Google AdMob may collect and process device identifiers (Android Advertising ID), IP addresses, coarse device model, operating system version, and ad interaction data for serving ads, measuring impressions, and preventing fraud.</li>
-          <li><strong>Privacy Policy:</strong> Governed by Google's Privacy Policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a>.</li>
-          <li><strong>Your Financial Data is Never Shared:</strong> Your transactions, budgets, income figures, and expense records stored locally are <strong>never</strong> shared with or accessed by Google AdMob or any third-party advertiser.</li>
-          <li><strong>Offline Mode:</strong> If you use the App without an internet connection, ad requests fail gracefully and the App remains 100% functional.</li>
-        </ul>
-      </div>
-
-      <!-- Section 8 -->
-      <div class="legal-card">
-        <h2><span class="icon">🔔</span> 8. Daily Reminder Notifications</h2>
-        <p>The App can send optional daily notifications at <strong>8:00 AM</strong> and <strong>6:00 PM</strong> to remind you to log your daily transactions. These notifications:</p>
-        <ul>
-          <li>Are <strong>generated entirely on your device</strong> using Android's AlarmManager and do not involve any external servers.</li>
-          <li>Contain generic text only and never display or expose your balances, transactions, or other financial data.</li>
-          <li>Can be disabled at any time via <strong>Device Settings → Apps → Smart Expense Plus → Notifications</strong> or the App's own settings.</li>
-          <li>Survive device reboots (the schedule is restored automatically by a BootReceiver).</li>
-        </ul>
-      </div>
-
-      <!-- Section 9 -->
-      <div class="legal-card">
-        <h2><span class="icon">📤</span> 9. Data Export &amp; Local Backups</h2>
-        <p>The App includes tools allowing you to:</p>
-        <ul>
-          <li>Export your transactions to a standard CSV spreadsheet (compatible with Microsoft Excel and Google Sheets).</li>
-          <li>Generate a local encrypted JSON database snapshot saved to your device storage.</li>
-          <li>Restore a previous JSON backup from your local file storage.</li>
-          <li>Export Project Ledger statements as multi-page PDF files and share them via WhatsApp or save them locally.</li>
-        </ul>
-        <p>Any file exported or shared is initiated solely by your explicit command. We have no access to exported files once they leave the App's sandbox.</p>
-      </div>
-
-      <!-- Section 10 -->
-      <div class="legal-card">
-        <h2><span class="icon">🔐</span> 10. Device Permissions</h2>
-        <p>The App requests the following minimal permissions:</p>
-        <div class="table-scroll">
-          <table class="perms-table">
-            <thead>
-              <tr><th>Permission</th><th>Purpose</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>INTERNET</code></td>
-                <td>Required for loading Google AdMob banner advertisements and for uploading Drive backups when you initiate one.</td>
-              </tr>
-              <tr>
-                <td><code>ACCESS_NETWORK_STATE</code></td>
-                <td>Required to verify network availability before attempting ad loads or Drive uploads.</td>
-              </tr>
-              <tr>
-                <td><code>USE_BIOMETRIC</code> &amp; <code>USE_FINGERPRINT</code></td>
-                <td>Required to invoke the local hardware biometric unlock prompt. No biometric data is captured or stored by the App.</td>
-              </tr>
-              <tr>
-                <td><code>POST_NOTIFICATIONS</code> (Android 13+)</td>
-                <td>Required to display daily reminder notifications at 8 AM and 6 PM. Requested at first launch; can be denied without affecting core functionality.</td>
-              </tr>
-              <tr>
-                <td><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code></td>
-                <td>Required to schedule daily reminders at precise times using Android's AlarmManager API.</td>
-              </tr>
-              <tr>
-                <td><code>RECEIVE_BOOT_COMPLETED</code></td>
-                <td>Required to restore the daily reminder alarm schedule after the device reboots, ensuring you don't miss reminders.</td>
-              </tr>
-              <tr>
-                <td><code>RECEIVE_SMS</code> &amp; <code>READ_SMS</code> <em>(only if SMS Auto-Entry is enabled)</em></td>
-                <td>Used exclusively for detecting bank and UPI debit/credit alerts on-device. All parsing is local; no SMS content is transmitted anywhere.</td>
-              </tr>
-              <tr>
-                <td>Google Sign-In (Play Services OAuth)</td>
-                <td>To let you select a Google account for the optional Drive backup feature. Only the <code>drive.file</code> scope is requested.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Section 11 -->
-      <div class="legal-card">
-        <h2><span class="icon">👶</span> 11. Children's Privacy</h2>
-        <p>The App is suitable for general audiences (Everyone / PEGI 3) and does not knowingly collect personally identifiable information from children under the age of 13 (or the applicable minimum age in your jurisdiction).</p>
-      </div>
-
-      <!-- Section 12 -->
-      <div class="legal-card">
-        <h2><span class="icon">✅</span> 12. Your Choices &amp; Rights</h2>
-        <ul>
-          <li><strong>Export your data:</strong> You can export a CSV or JSON backup at any time from Settings.</li>
-          <li><strong>Delete data:</strong> Deleting individual transactions removes them permanently. Uninstalling the App deletes all locally stored data (except any Google Drive backup file you uploaded yourself).</li>
-          <li><strong>Disable SMS Auto-Entry:</strong> Turn the feature off at any time in Settings → SMS Auto-Detection; the SMS permissions are then no longer used by the App.</li>
-          <li><strong>Disable notifications:</strong> Manage notification permission via your device's app settings.</li>
-          <li><strong>Revoke Drive access:</strong> You can revoke the App's Google Drive OAuth access at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>.</li>
-        </ul>
-        <p>Where applicable under data protection law, you have the right to access, correct, and delete the personal information stored in the App.</p>
-      </div>
-
-      <!-- Section 13 -->
-      <div class="legal-card">
-        <h2><span class="icon">🔄</span> 13. Changes to This Privacy Policy</h2>
-        <p>We may periodically update this Privacy Policy to reflect new features or legal requirements. Any updates will be reflected on this page with a revised "Last Updated" date. Your continued use of the App following changes indicates your acceptance of the updated policy.</p>
-      </div>
-
-      <!-- Section 14 -->
-      <div class="legal-card">
-        <h2><span class="icon">📬</span> 14. Contact Us</h2>
-        <p>For questions, feedback, or support regarding this Privacy Policy or how the App handles data:</p>
-        <div class="legal-contact">
-          <h3>Smartgem Technologies</h3>
-          <p>Email: <a href="mailto:support@smartgemtech.in">support@smartgemtech.in</a></p>
-          <p>Website: <a href="https://www.smartgemtech.in" target="_blank" rel="noopener noreferrer">https://www.smartgemtech.in</a></p>
-          <p>D.no 179/2, Mariyamman Kovil Street, Thottilpatty, Veerakalpudhur, Salem, Tamil Nadu 636403, India</p>
-          <p>Phone: <a href="tel:+918300474741">+91 83004 74741</a></p>
-        </div>
-        <p style="margin-top:16px;font-size:0.88rem;color:var(--slate-400);"><em>This document is provided in English. The English version governs in all cases.</em></p>
-      </div>
-    </div>
+    </article>
   </main>
 
   <footer class="footer" id="footer">
@@ -268,19 +259,19 @@
         </a>
         <p class="footer-tagline">Your trusted tech partner for networking, CCTV, software development, data outsourcing, image editing, and internet services in Salem District.</p>
         <div class="footer-contact-links">
-          <a href="mailto:smartgemtech@gmail.com" id="footer-email">smartgemtech@gmail.com</a>
-          <a href="tel:+918300474741" id="footer-phone">+91 83004 74741</a>
+          <a href="mailto:smartgemtech@gmail.com">smartgemtech@gmail.com</a>
+          <a href="tel:+918300474741">+91 83004 74741</a>
         </div>
       </div>
       <div class="footer-links-group">
         <h4 class="footer-heading">Services</h4>
         <ul class="footer-links">
-          <li><a href="/services.html">Data Entry &amp; BPO</a></li>
-          <li><a href="/services.html">Image Editing</a></li>
-          <li><a href="/tech-services.html">Network Support</a></li>
-          <li><a href="/tech-services.html">CCTV Installation</a></li>
-          <li><a href="/software.html">Software Dev</a></li>
-          <li><a href="/internet.html">Internet Plans</a></li>
+          <li><a href="/#services">Data Entry &amp; BPO</a></li>
+          <li><a href="/#services">Image Editing</a></li>
+          <li><a href="/#tech-services">Network Support</a></li>
+          <li><a href="/#tech-services">CCTV Installation</a></li>
+          <li><a href="/#software">Software Dev</a></li>
+          <li><a href="/#internet">Internet Plans</a></li>
         </ul>
       </div>
       <div class="footer-links-group">
@@ -303,30 +294,29 @@
       <div class="footer-links-group">
         <h4 class="footer-heading">Coverage</h4>
         <ul class="footer-links">
-          <li><a href="/coverage.html">Mettur Dam</a></li>
-          <li><a href="/coverage.html">Mecheri</a></li>
-          <li><a href="/coverage.html">Jalakandapuram</a></li>
-          <li><a href="/coverage.html">Muniyampatti</a></li>
+          <li><a href="/#coverage">Mettur Dam</a></li>
+          <li><a href="/#coverage">Mecheri</a></li>
+          <li><a href="/#coverage">Jalakandapuram</a></li>
+          <li><a href="/#coverage">Muniyampatti</a></li>
         </ul>
       </div>
       <div class="footer-links-group">
         <h4 class="footer-heading">Quick Links</h4>
         <ul class="footer-links">
           <li><a href="/">Home</a></li>
-          <li><a href="/tech-services.html">Tech &amp; Network</a></li>
-          <li><a href="/software.html">Software</a></li>
-          <li><a href="/services.html">Outsourcing &amp; Services</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/#tech-services">Tech &amp; Network</a></li>
+          <li><a href="/#software">Software</a></li>
+          <li><a href="/#services">Outsourcing &amp; Services</a></li>
+          <li><a href="/#contact">Contact</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <p>© 2026 Smartgem Technologies. All rights reserved.</p>
+        <p>&copy; 2026 Smartgem Technologies. All rights reserved.</p>
         <p>Salem District, Tamil Nadu, India</p>
       </div>
     </div>
   </footer>
-
 </body>
 </html>

@@ -9,83 +9,82 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/app-legal.css" />
+  <link rel="stylesheet" href="/app-documents.css" />
 </head>
-<body>
-
-  <header class="legal-navbar">
-    <div class="container nav-container">
-      <a href="/" class="logo">
-        <img src="/logo.png" alt="Smartgem Technologies" class="logo-img" />
-      </a>
-      <nav class="legal-nav-links" aria-label="Web Desktop Browser">
-        <a href="/software.html#project-web-desktop-browser" class="nav-link">Back to app</a>
-        <a href="/web-desktop-terms.html" class="nav-link">Terms and Conditions</a>
-      </nav>
+<body class="app-document">
+  <header class="document-nav">
+    <div class="container">
+      <a href="/" class="logo"><img src="/logo.png" alt="Smartgem Technologies" /></a>
+      <a href="/software.html#project-web-desktop-browser">← Back to app</a>
     </div>
   </header>
 
-  <main>
-    <header class="legal-hero">
-      <div class="container">
-        <h1>Privacy Policy</h1>
-        <p>Web Desktop Browser for Android by Smartgem Technologies</p>
-        <p class="legal-store-status">Google Play — Coming soon</p>
+  <main class="document-shell">
+    <article class="document-sheet" aria-labelledby="document-title">
+      <header class="document-heading">
+        <p class="document-app">Web Desktop Browser</p>
+        <h1 id="document-title">Privacy Policy</h1>
+        <div class="document-links">
+          <nav class="document-switch" aria-label="Web Desktop Browser legal documents">
+            <a href="/web-desktop-privacy-policy.html" aria-current="page">Privacy Policy</a>
+            <a href="/web-desktop-terms.html">Terms &amp; Conditions</a>
+          </nav>
+        </div>
+      </header>
+
+      <dl class="document-meta">
+          <div><dt>Last updated</dt><dd><time datetime="2026-11-28">November 28, 2026</time></dd></div>
+          <div><dt>Package ID</dt><dd><code>com.deskweb.browser</code></dd></div>
+      </dl>
+
+      <div class="document-body">
+        <div class="legal-card">
+          <p>This policy applies to Web Desktop Browser for Android (<code>com.deskweb.browser</code>). It explains what the developer receives, what the app stores on your device, and what websites receive when you use the browser.</p>
+        </div>
+
+        <section class="legal-card">
+          <h2>What the developer receives</h2>
+          <p>The app has no developer-run browsing account, cloud sync, advertising SDK, or in-app analytics SDK. It does not send your browsing history, bookmarks, search queries, portal credentials, or page content to the developer.</p>
+          <p>If you contact support, the developer receives the contact details and information you choose to include. The developer uses that information to respond and troubleshoot, and retains it for as long as reasonably needed to handle the request or meet legal obligations. You can use the contact route below to ask about or request deletion of your support information. Please leave passwords, one-time codes, and confidential portal data out of support messages.</p>
+        </section>
+
+        <section class="legal-card">
+          <h2>Websites and search providers</h2>
+          <p>The browser sends requests to websites you open and to the search provider you select when you submit a search. Those services may receive your IP address, browser information, cookies, search terms, and anything you submit to them, including login details or files. Websites may use advertising or analytics under their own policies. Their operators decide how they handle and retain the information they receive.</p>
+          <p>The browser uses Android WebView. An HTTPS address normally encrypts traffic to that site. The browser can also open HTTP addresses, where traffic can be unencrypted. Use a trusted HTTPS address when entering sensitive information.</p>
+        </section>
+
+        <section class="legal-card">
+          <h2>Permissions and file handling</h2>
+          <ul>
+            <li><strong>Camera and microphone.</strong> A website may ask to use your camera or microphone for tasks such as a video call or identity check. Android can prompt you when a required permission has yet to be granted. WebView can honor website requests when the browser already has permission. You can revoke camera or microphone access in Android settings. A website that receives media may record or retain it under its own policy. The developer does not receive the stream.</li>
+            <li><strong>Uploads and downloads.</strong> Android's file picker or camera can provide files you choose to submit to a website. Downloads and saved PDFs use Android's storage or printing features. On supported older Android versions, the app may request storage access to save downloads. Android can retain downloaded files and their download records.</li>
+            <li><strong>Sharing and printing.</strong> When you share a link or send a page to print, Android passes the selected content to the service or app you choose. Its own privacy practices apply.</li>
+          </ul>
+        </section>
+
+        <section class="legal-card">
+          <h2>On-device storage, retention, and deletion</h2>
+          <p>Regular browsing stores bookmarks, recent history, and preferences locally. Android WebView stores cookies, cache, and website data on the device. The app and WebView keep this information to support browsing, remember your choices, and maintain website sessions.</p>
+          <ul>
+            <li>Remove bookmarks individually under <strong>Bookmarks</strong> and clear browsing history under <strong>History</strong>.</li>
+            <li>Use <strong>Settings → Cache</strong> to clear temporary WebView files or reset cookies and site data. Resetting data can sign you out.</li>
+            <li>Android's app storage controls can clear app-local data. Manage saved downloads, PDFs, and Android download records separately. Clearing your device does not delete records a website holds.</li>
+          </ul>
+          <p>On supported Android and WebView versions, Incognito uses separate website storage and skips the app's regular history. The app attempts to remove private session storage when the session ends and retries cleanup when it next starts after an interruption. Websites, search providers, and network operators can still observe activity as applicable. Saved files and Android download records can remain.</p>
+        </section>
+
+        <section class="legal-card">
+          <h2>Children</h2>
+          <p>Web Desktop Browser is a general-purpose browser. The developer does not knowingly collect personal information from children. A parent or guardian can use the contact route below to ask about information sent directly to the developer.</p>
+        </section>
+
+        <section class="legal-card">
+          <h2>Changes and contact</h2>
+          <p>The date above identifies this revision. For privacy questions or requests, email <a href="mailto:support@smartgemtech.in">support@smartgemtech.in</a>.</p>
+        </section>
       </div>
-    </header>
-
-    <div class="legal-container">
-      <div class="legal-meta">
-        <div class="legal-meta-item"><strong>Last Updated</strong><time datetime="2026-11-28">November 28, 2026</time></div>
-        <div class="legal-meta-item"><strong>Package ID</strong>com.deskweb.browser</div>
-      </div>
-
-      <div class="legal-card">
-        <p>This policy applies to Web Desktop Browser for Android (<code>com.deskweb.browser</code>). It explains what the developer receives, what the app stores on your device, and what websites receive when you use the browser.</p>
-      </div>
-
-      <section class="legal-card">
-        <h2>What the developer receives</h2>
-        <p>The app has no developer-run browsing account, cloud sync, advertising SDK, or in-app analytics SDK. It does not send your browsing history, bookmarks, search queries, portal credentials, or page content to the developer.</p>
-        <p>If you contact support, the developer receives the contact details and information you choose to include. The developer uses that information to respond and troubleshoot, and retains it for as long as reasonably needed to handle the request or meet legal obligations. You can use the contact route below to ask about or request deletion of your support information. Please leave passwords, one-time codes, and confidential portal data out of support messages.</p>
-      </section>
-
-      <section class="legal-card">
-        <h2>Websites and search providers</h2>
-        <p>The browser sends requests to websites you open and to the search provider you select when you submit a search. Those services may receive your IP address, browser information, cookies, search terms, and anything you submit to them, including login details or files. Websites may use advertising or analytics under their own policies. Their operators decide how they handle and retain the information they receive.</p>
-        <p>The browser uses Android WebView. An HTTPS address normally encrypts traffic to that site. The browser can also open HTTP addresses, where traffic can be unencrypted. Use a trusted HTTPS address when entering sensitive information.</p>
-      </section>
-
-      <section class="legal-card">
-        <h2>Permissions and file handling</h2>
-        <ul>
-          <li><strong>Camera and microphone.</strong> A website may ask to use your camera or microphone for tasks such as a video call or identity check. Android can prompt you when a required permission has yet to be granted. WebView can honor website requests when the browser already has permission. You can revoke camera or microphone access in Android settings. A website that receives media may record or retain it under its own policy. The developer does not receive the stream.</li>
-          <li><strong>Uploads and downloads.</strong> Android's file picker or camera can provide files you choose to submit to a website. Downloads and saved PDFs use Android's storage or printing features. On supported older Android versions, the app may request storage access to save downloads. Android can retain downloaded files and their download records.</li>
-          <li><strong>Sharing and printing.</strong> When you share a link or send a page to print, Android passes the selected content to the service or app you choose. Its own privacy practices apply.</li>
-        </ul>
-      </section>
-
-      <section class="legal-card">
-        <h2>On-device storage, retention, and deletion</h2>
-        <p>Regular browsing stores bookmarks, recent history, and preferences locally. Android WebView stores cookies, cache, and website data on the device. The app and WebView keep this information to support browsing, remember your choices, and maintain website sessions.</p>
-        <ul>
-          <li>Remove bookmarks individually under <strong>Bookmarks</strong> and clear browsing history under <strong>History</strong>.</li>
-          <li>Use <strong>Settings → Cache</strong> to clear temporary WebView files or reset cookies and site data. Resetting data can sign you out.</li>
-          <li>Android's app storage controls can clear app-local data. Manage saved downloads, PDFs, and Android download records separately. Clearing your device does not delete records a website holds.</li>
-        </ul>
-        <p>On supported Android and WebView versions, Incognito uses separate website storage and skips the app's regular history. The app attempts to remove private session storage when the session ends and retries cleanup when it next starts after an interruption. Websites, search providers, and network operators can still observe activity as applicable. Saved files and Android download records can remain.</p>
-      </section>
-
-      <section class="legal-card">
-        <h2>Children</h2>
-        <p>Web Desktop Browser is a general-purpose browser. The developer does not knowingly collect personal information from children. A parent or guardian can use the contact route below to ask about information sent directly to the developer.</p>
-      </section>
-
-      <section class="legal-card">
-        <h2>Changes and contact</h2>
-        <p>The date above identifies this revision. For privacy questions or requests, email <a href="mailto:support@smartgemtech.in">support@smartgemtech.in</a>.</p>
-      </section>
-    </div>
+    </article>
   </main>
 
   <footer class="footer" id="footer">
@@ -155,6 +154,5 @@
       </div>
     </div>
   </footer>
-
 </body>
 </html>
