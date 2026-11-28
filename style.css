@@ -779,6 +779,7 @@ a { text-decoration: none; color: inherit; }
 }
 .software-product-featured {
   display: flex;
+  scroll-margin-top: 80px;
   gap: 24px;
   align-items: flex-start;
   background: linear-gradient(135deg, #fff 55%, #eff6ff 100%);
@@ -818,7 +819,6 @@ a { text-decoration: none; color: inherit; }
   border: 1px solid #d1fae5;
 }
 .spf-icon svg { width: 36px; height: 36px; }
-#project-web-desktop-browser { scroll-margin-top: 80px; }
 .web-desktop-icon { background: var(--slate-900); }
 .spf-icon img,
 .spf-icon-img {
@@ -948,11 +948,11 @@ a { text-decoration: none; color: inherit; }
 .software-product-stech:hover {
   border-color: #3b82f6;
 }
-.software-product-expense {
+.software-product-teal {
   background: linear-gradient(135deg, #ffffff 40%, #f0fdfa 75%, #f0fdf4 100%);
   border-color: #99f6e4;
 }
-.software-product-expense:hover {
+.software-product-teal:hover {
   border-color: #14b8a6;
 }
 .stech-icon {
@@ -973,7 +973,7 @@ a { text-decoration: none; color: inherit; }
   color: #15803d;
   border-color: #86efac;
 }
-.spf-badge-expense {
+.spf-badge-teal {
   color: #0f766e;
   background: #ccfbf1;
   border-color: #99f6e4;
@@ -1053,62 +1053,6 @@ a { text-decoration: none; color: inherit; }
   color: var(--slate-500);
 }
 
-/* ===== APP LEGAL PAGES ===== */
-.app-legal-nav .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 24px;
-  flex-wrap: wrap;
-  padding-block: 12px;
-}
-.app-legal-nav img { width: auto; height: 38px; }
-.app-legal-links {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 20px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.app-legal-links a { padding-block: 8px; }
-.app-legal-links a:hover { color: var(--blue-700); }
-.app-legal-hero {
-  padding: 40px 0;
-  background: linear-gradient(135deg, var(--slate-900), var(--blue-900));
-  color: var(--white);
-}
-.app-legal-hero h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  line-height: 1.2;
-  margin-bottom: 8px;
-}
-.app-legal-hero p { color: var(--blue-200); }
-.app-legal-content { background: var(--slate-50); }
-.app-legal-content .container {
-  max-width: 880px;
-  padding-block: 32px 48px;
-}
-.app-legal-card {
-  background: var(--white);
-  border: 1px solid var(--slate-200);
-  border-radius: var(--radius);
-  padding: clamp(16px, 3vw, 28px);
-}
-.app-legal-card + .app-legal-card { margin-top: 16px; }
-.app-legal-card h2 {
-  font-size: 1.25rem;
-  line-height: 1.4;
-  color: var(--slate-900);
-}
-.app-legal-card :is(h2, p, ul) + :is(p, ul),
-.app-legal-card li + li { margin-top: 12px; }
-.app-legal-card ul { padding-inline-start: 1.25em; }
-.app-legal-card a {
-  color: var(--blue-700);
-  text-decoration: underline;
-  overflow-wrap: anywhere;
-}
-.spf-android strong { color: var(--brand); }
 .software-cta-banner {
   margin-top: 40px;
   background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 60%, #0f3fa8 100%);
