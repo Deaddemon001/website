@@ -87,14 +87,6 @@ const DISCORD_CONFIG = {
   botName: "Smartgem Website Lead",
 };
 
-const AREA_NAMES = {
-  mettur: 'Mettur Dam',
-  mecheri: 'Mecheri',
-  jalakandapuram: 'Jalakandapuram',
-  muniyampatti: 'Muniyampatti',
-  other: 'Other'
-};
-
 const SERVICE_NAMES = {
   'data-entry': 'Data Entry & BPO Outsourcing',
   'image-editing': 'Image Editing & Retouching',
@@ -106,6 +98,26 @@ const SERVICE_NAMES = {
   hardware: 'Hardware Purchase',
   other: 'Other'
 };
+
+const contactForm = document.getElementById('contact-form');
+const appSelect = document.getElementById('form-app');
+
+if (contactForm && appSelect) {
+  const serviceSelect = document.getElementById('form-service');
+  const appGroup = document.getElementById('form-app-group');
+
+  function syncAppField() {
+    const showApp = serviceSelect.value === 'software';
+    appGroup.hidden = !showApp;
+    appSelect.disabled = !showApp;
+    if (!showApp) appSelect.value = '';
+  }
+
+  serviceSelect.addEventListener('change', syncAppField);
+  contactForm.addEventListener('reset', () => setTimeout(syncAppField, 0));
+  window.addEventListener('pageshow', syncAppField);
+  syncAppField();
+}
 
 async function handleFormSubmit(e) {
   e.preventDefault();
@@ -119,11 +131,15 @@ async function handleFormSubmit(e) {
   const form = e.target;
   const name = form.querySelector('#form-name').value.trim();
   const phone = form.querySelector('#form-phone').value.trim();
-  const areaKey = form.querySelector('#form-area').value;
+  const locationInput = form.querySelector('#form-location');
+  const legacyArea = form.querySelector('#form-area');
+  const location = locationInput?.value.trim() || '';
   const serviceKey = form.querySelector('#form-service').value;
+  const appKey = serviceKey === 'software' ? appSelect?.value : '';
+  const appName = appKey ? appSelect.selectedOptions[0].textContent : '';
   const message = form.querySelector('#form-message').value.trim();
 
-  const areaName = AREA_NAMES[areaKey] || areaKey || 'Not specified';
+  const locationName = location || (legacyArea?.value && legacyArea.selectedOptions[0].textContent) || 'Not specified';
   const serviceName = SERVICE_NAMES[serviceKey] || serviceKey || 'Not specified';
 
   btn.disabled = true;
@@ -139,8 +155,9 @@ async function handleFormSubmit(e) {
       body: JSON.stringify({
         name,
         phone,
-        area: areaKey,
+        ...(locationInput ? { location } : { area: legacyArea?.value }),
         service: serviceKey,
+        app: appKey || undefined,
         message
       })
     });
@@ -164,8 +181,9 @@ async function handleFormSubmit(e) {
             fields: [
               { name: '👤 Full Name', value: name || 'N/A', inline: true },
               { name: '📞 Phone Number', value: phone ? `[${phone}](tel:${phone})` : 'N/A', inline: true },
-              { name: '📍 Service Area', value: areaName, inline: true },
+              { name: '📍 Location', value: locationName, inline: true },
               { name: '🛠️ Service Interested', value: serviceName, inline: true },
+              ...(appName ? [{ name: 'App', value: appName, inline: true }] : []),
               { name: '💬 Message / Requirement', value: message || '*(No message provided)*', inline: false }
             ],
             footer: { text: 'Smartgem Technologies Website Inquiry' },
@@ -199,8 +217,9 @@ async function handleFormSubmit(e) {
     
     if (errBox) {
       errBox.style.display = 'block';
-      const waText = encodeURIComponent(`Hi Smartgem, my name is ${name}.\nPhone: ${phone}\nArea: ${areaName}\nService: ${serviceName}\nMessage: ${message}`);
-      errBox.innerHTML = `⚠️ Discord webhook URL is not configured yet. <br/><a href="https://wa.me/918300474741?text=${waText}" target="_blank" class="err-wa-btn">📲 Click to send directly on WhatsApp →</a>`;
+      const appLine = appName ? `\nApp: ${appName}` : '';
+      const waText = encodeURIComponent(`Hi Smartgem, my name is ${name}.\nPhone: ${phone}\nLocation: ${locationName}\nService: ${serviceName}${appLine}\nMessage: ${message}`);
+      errBox.innerHTML = `⚠️ The contact form couldn't send your message. <br/><a href="https://wa.me/918300474741?text=${waText}" target="_blank" rel="noopener noreferrer" class="err-wa-btn">📲 Click to send directly on WhatsApp →</a>`;
     }
   }
 
