@@ -58,6 +58,9 @@ const animatableSelectors = [
   '.services-grid',
   '.outsourcing-grid',
   '.outsourcing-card',
+  '.outsourcing-mini-grid',
+  '.outsourcing-mini-card',
+  '.outsourcing-trust-strip',
   '.outsourcing-benefits-bar',
   '.outsourcing-cta-banner',
   '.coverage-layout',
@@ -200,7 +203,7 @@ async function handleFormSubmit(e) {
     if (errBox) {
       errBox.style.display = 'block';
       const waText = encodeURIComponent(`Hi Smartgem, my name is ${name}.\nPhone: ${phone}\nArea: ${areaName}\nService: ${serviceName}\nMessage: ${message}`);
-      errBox.innerHTML = `⚠️ Discord webhook URL is not configured yet. <br/><a href="https://wa.me/918300474741?text=${waText}" target="_blank" class="err-wa-btn">📲 Click to send directly on WhatsApp →</a>`;
+      errBox.innerHTML = `Could not send your message automatically right now. <br/><a href="https://wa.me/918300474741?text=${waText}" target="_blank" rel="noopener noreferrer" class="err-wa-btn">📲 Send directly on WhatsApp →</a>`;
     }
   }
 

@@ -185,6 +185,7 @@ a { text-decoration: none; color: inherit; }
 
 /* Badge status inline style */
 .badge-status-inline {
+  display: inline-block;
   font-size: 0.65rem;
   background: #eff6ff;
   color: var(--brand);
@@ -194,6 +195,8 @@ a { text-decoration: none; color: inherit; }
   font-weight: 700;
   margin-left: 8px;
   vertical-align: middle;
+  white-space: nowrap;
+  line-height: 1.25;
 }
 
 .nav-links {
@@ -696,8 +699,11 @@ a { text-decoration: none; color: inherit; }
   background: var(--white);
   border: 1.5px solid var(--slate-200);
   border-radius: var(--radius-lg);
-  padding: 30px 26px;
-  transition: all var(--transition);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .software-feature-card:hover {
   border-color: var(--blue-200);
@@ -730,6 +736,7 @@ a { text-decoration: none; color: inherit; }
   align-items: center;
   gap: 14px;
   margin-bottom: 16px;
+  min-height: 56px;
 }
 .sw-head h3 {
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -738,11 +745,19 @@ a { text-decoration: none; color: inherit; }
   color: var(--slate-900);
   line-height: 1.35;
 }
+.sw-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
 .sw-content p {
   font-size: 0.85rem;
   color: var(--slate-500);
   line-height: 1.65;
   margin-bottom: 16px;
+}
+.sw-content .sw-tags {
+  margin-top: auto;
 }
 .sw-tags {
   display: flex;
@@ -820,10 +835,15 @@ a { text-decoration: none; color: inherit; }
 .spf-icon svg { width: 36px; height: 36px; }
 .spf-icon img,
 .spf-icon-img {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
+  border-radius: 10px;
   display: block;
+}
+.smartpos-icon {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
 }
 .spf-content { flex: 1; }
 .spf-badge-row {
@@ -953,6 +973,22 @@ a { text-decoration: none; color: inherit; }
 .software-product-expense:hover {
   border-color: #14b8a6;
 }
+.software-product-browser {
+  background: linear-gradient(135deg, #ffffff 40%, #eef2ff 78%, #f8fafc 100%);
+  border-color: #c7d2fe;
+}
+.software-product-browser:hover {
+  border-color: #6366f1;
+}
+.browser-icon {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+}
+.spf-badge-browser {
+  color: #4338ca;
+  background: #e0e7ff;
+  border-color: #c7d2fe;
+}
 .stech-icon {
   background: #eff6ff;
   border: 1px solid #dbeafe;
@@ -1038,6 +1074,18 @@ a { text-decoration: none; color: inherit; }
   color: #fff !important;
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(0, 121, 107, 0.32);
+}
+.btn-legal-indigo {
+  background: linear-gradient(135deg, #312e81, #4f46e5);
+  color: #fff !important;
+  border: 1px solid #4338ca;
+  box-shadow: 0 3px 12px rgba(79, 70, 229, 0.22);
+}
+.btn-legal-indigo:hover {
+  background: linear-gradient(135deg, #4338ca, #6366f1);
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.32);
 }
 .spf-actions {
   display: flex;
@@ -1126,11 +1174,12 @@ a { text-decoration: none; color: inherit; }
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
-  padding: 6px;
+  padding: 8px;
 }
 .core-card-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 14px;
   margin-bottom: 18px;
 }
@@ -1144,6 +1193,10 @@ a { text-decoration: none; color: inherit; }
   object-fit: contain;
 }
 .core-card-body { display: flex; flex-direction: column; flex: 1; }
+.core-card-body .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
 .core-tag {
   font-size: 0.68rem;
   font-weight: 700;
@@ -1226,6 +1279,17 @@ a { text-decoration: none; color: inherit; }
   transform: translate(-50%, -50%);
   z-index: 3;
   cursor: default;
+}
+.coverage-area-dot-other .area-pulse {
+  background: transparent !important;
+  border: 2px dashed var(--accent);
+  width: 18px;
+  height: 18px;
+}
+.coverage-area-dot-other .area-label {
+  background: rgba(15, 23, 42, 0.92);
+  color: var(--cyan-400);
+  border-color: rgba(6, 182, 212, 0.45);
 }
 .area-pulse {
   width: 16px; height: 16px;
@@ -1565,9 +1629,21 @@ a { text-decoration: none; color: inherit; }
 .footer { background: var(--slate-900); padding: 72px 0 0; }
 .footer-container {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1.05fr 1.05fr 0.9fr;
+  grid-template-columns: 1.5fr 1fr 1.25fr 0.9fr 0.9fr;
   gap: 36px;
   padding-bottom: 56px;
+}
+.footer-subhead {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 10px;
+  margin-bottom: 2px;
+}
+.footer-subhead:first-child {
+  margin-top: 0;
 }
 .footer-brand { }
 .footer-logo { margin-bottom: 16px; }
@@ -1736,100 +1812,85 @@ a { text-decoration: none; color: inherit; }
 .outsourcing-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 20px;
 }
 .outsourcing-card {
   background: var(--white);
   border: 1.5px solid var(--slate-200);
   border-radius: var(--radius-lg);
-  padding: 30px 26px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
-  transition: all var(--transition);
+  height: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   position: relative;
 }
 .outsourcing-card:hover {
   border-color: var(--blue-200);
   box-shadow: var(--shadow-lg);
-  transform: translateY(-5px);
+  transform: translateY(-3px);
 }
 .outsourcing-card-highlight {
   border-color: var(--cyan-400);
-  background: linear-gradient(170deg, #ffffff 60%, #f0fdfa 100%);
-  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.08);
+  background: linear-gradient(170deg, #ffffff 65%, #ecfeff 100%);
+  box-shadow: 0 4px 16px rgba(6, 182, 212, 0.08);
 }
 .outsourcing-card-highlight:hover {
   border-color: var(--cyan-500);
-  box-shadow: 0 12px 36px rgba(6, 182, 212, 0.18);
+  box-shadow: 0 10px 28px rgba(6, 182, 212, 0.16);
 }
 .outsourcing-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 .outsourcing-icon-wrap {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   background: var(--blue-50);
+  color: var(--brand);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .outsourcing-icon-wrap svg {
-  width: 32px;
-  height: 32px;
+  width: 22px;
+  height: 22px;
 }
 .outsourcing-icon-wrap.icon-cyan {
   background: #ecfeff;
-}
-.outsourcing-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--brand);
-  background: var(--blue-50);
-  border: 1px solid var(--blue-100);
-  padding: 4px 10px;
-  border-radius: 50px;
-  letter-spacing: 0.02em;
-}
-.outsourcing-badge.badge-featured {
   color: #0891b2;
-  background: #ecfeff;
-  border-color: #a5f3fc;
-}
-.outsourcing-card-body {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
 }
 .outsourcing-title {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.18rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--slate-900);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  text-wrap: balance;
 }
 .outsourcing-desc {
   font-size: 0.88rem;
   color: var(--slate-600);
-  line-height: 1.6;
-  margin-bottom: 16px;
+  line-height: 1.55;
+  margin-bottom: 14px;
 }
 .outsourcing-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  margin-bottom: 20px;
-  flex-grow: 1;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--slate-100);
 }
 .outsourcing-list li {
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   color: var(--slate-700);
-  padding-left: 20px;
+  padding-left: 18px;
   position: relative;
   line-height: 1.45;
 }
@@ -1839,87 +1900,186 @@ a { text-decoration: none; color: inherit; }
   left: 0;
   color: var(--brand);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 .outsourcing-card-highlight .outsourcing-list li::before {
-  color: var(--cyan-500);
+  color: #0891b2;
 }
-.outsourcing-benefits-bar {
-  margin-top: 36px;
+
+/* Compact 6-tile grid on homepage */
+.outsourcing-mini-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  background: var(--slate-50);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.outsourcing-mini-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--white);
   border: 1.5px solid var(--slate-200);
   border-radius: var(--radius-lg);
-  padding: 28px 24px;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
-.benefit-item {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
+.outsourcing-mini-card:hover {
+  border-color: var(--blue-200);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
 }
-.benefit-icon {
-  font-size: 1.6rem;
-  flex-shrink: 0;
-  line-height: 1;
+.outsourcing-mini-highlight {
+  border-color: #a5f3fc;
+  background: linear-gradient(160deg, #ffffff 65%, #ecfeff 100%);
 }
-.benefit-info h4 {
+.outsourcing-mini-highlight:hover {
+  border-color: var(--cyan-500);
+}
+.outsourcing-mini-card h3 {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--slate-900);
   margin-bottom: 4px;
+  line-height: 1.3;
 }
-.benefit-info p {
-  font-size: 0.8rem;
-  color: var(--slate-500);
+.outsourcing-mini-card p {
+  font-size: 0.84rem;
+  color: var(--slate-600);
   line-height: 1.5;
+  margin: 0;
 }
+
+/* Slim trust strip */
+.outsourcing-trust-strip {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 999px;
+  padding: 14px 24px;
+}
+.trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--slate-600);
+}
+.trust-pill strong {
+  color: var(--slate-900);
+  font-weight: 700;
+}
+.trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex-shrink: 0;
+}
+
+.outsourcing-cta-inline {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--slate-300);
+  background: var(--white);
+  color: var(--slate-800);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.btn-outline-dark:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--blue-50);
+}
+
 .outsourcing-cta-banner {
-  margin-top: 32px;
-  background: linear-gradient(135deg, var(--slate-900) 0%, #1e293b 60%, var(--brand-dark) 100%);
+  margin-top: 24px;
+  background: linear-gradient(135deg, var(--slate-900) 0%, #1e293b 65%, var(--brand-dark) 100%);
   border-radius: var(--radius-xl);
-  padding: 36px 40px;
+  padding: 26px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  box-shadow: var(--shadow-xl);
+  gap: 20px;
+  box-shadow: var(--shadow-lg);
   border: 1px solid rgba(255,255,255,.08);
 }
 .outsourcing-cta-banner h3 {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 800;
   color: #fff;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 .outsourcing-cta-banner p {
   font-size: 0.9rem;
-  color: rgba(255,255,255,.75);
-  max-width: 480px;
-  line-height: 1.6;
+  color: rgba(255,255,255,.78);
+  max-width: 520px;
+  line-height: 1.5;
+  margin: 0;
 }
 .outsourcing-cta-banner .btn-primary {
   background: linear-gradient(135deg, var(--accent) 0%, var(--brand) 100%);
   color: #fff;
   flex-shrink: 0;
-  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
+  box-shadow: 0 4px 16px rgba(6, 182, 212, 0.35);
 }
 .outsourcing-cta-banner .btn-primary:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
   transform: translateY(-2px);
 }
 
+/* Global polish from web-design-guidelines */
+html, body {
+  overflow-x: clip;
+}
+.hero-title, .page-hero-title, .section-title {
+  text-wrap: balance;
+}
+.nav-link {
+  white-space: nowrap;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media (max-width: 1024px) {
-  .outsourcing-grid { grid-template-columns: repeat(2, 1fr); }
-  .outsourcing-benefits-bar { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .outsourcing-grid, .outsourcing-mini-grid { grid-template-columns: repeat(2, 1fr); }
+  .outsourcing-trust-strip { border-radius: var(--radius-lg); justify-content: flex-start; }
 }
 @media (max-width: 768px) {
-  .outsourcing-grid { grid-template-columns: 1fr; }
-  .outsourcing-benefits-bar { grid-template-columns: 1fr; }
-  .outsourcing-cta-banner { flex-direction: column; text-align: center; padding: 30px 24px; }
+  .outsourcing-grid, .outsourcing-mini-grid { grid-template-columns: 1fr; }
+  .outsourcing-cta-banner { flex-direction: column; text-align: center; padding: 24px 20px; }
+  .outsourcing-trust-strip { flex-direction: column; align-items: flex-start; padding: 16px 20px; }
 }
 
 @media (max-width: 480px) {
@@ -1930,5 +2090,10 @@ a { text-decoration: none; color: inherit; }
   .footer-container { grid-template-columns: 1fr; }
   .contact-form { padding: 24px 18px; }
   .shop-cta-banner { padding: 28px 22px; }
+  .software-product-featured { padding: 22px 18px; gap: 16px; }
+  .spf-actions { gap: 10px; }
+  .spf-actions .btn, .spf-actions .btn-legal { width: 100%; justify-content: center; }
+  .core-card { padding: 22px 18px; }
+  .core-card-body .btn { width: 100%; justify-content: center; }
 }
 
