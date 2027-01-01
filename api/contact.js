@@ -31,7 +31,7 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const { name, phone, area, service, message } = body || {};
+  const { name, phone, location, area, service, app, message } = body || {};
 
   const areaMap = {
     mettur: 'Mettur Dam',
@@ -53,8 +53,22 @@ module.exports = async function handler(req, res) {
     other: 'Other'
   };
 
-  const formattedArea = areaMap[area] || area || 'Not specified';
+  const appMap = {
+    'stech-cable-bill': 'STech Cable Bill',
+    'smart-expense-plus': 'Smart Expense Plus',
+    snoc: 'SNOC',
+    'smartpos-pro': 'SmartPOS Pro',
+    'web-desktop-browser': 'Web Desktop Browser',
+    general: 'Custom project / General software inquiry'
+  };
+
+  const legacyLocation = typeof area === 'string' && (Object.hasOwn(areaMap, area) ? areaMap[area] : area);
+  const locationText = typeof location === 'string' ? location : legacyLocation || '';
+  const formattedLocation = locationText.trim().slice(0, 120) || 'Not specified';
   const formattedService = serviceMap[service] || service || 'Not specified';
+  const formattedApp = service === 'software' && typeof app === 'string' && Object.hasOwn(appMap, app)
+    ? appMap[app]
+    : '';
 
   const discordPayload = {
     username: 'Smartgem Website Lead',
@@ -65,8 +79,9 @@ module.exports = async function handler(req, res) {
         fields: [
           { name: '👤 Full Name', value: String(name || 'N/A'), inline: true },
           { name: '📞 Phone Number', value: phone ? `[${phone}](tel:${phone})` : 'N/A', inline: true },
-          { name: '📍 Service Area', value: String(formattedArea), inline: true },
+          { name: '📍 Location', value: formattedLocation, inline: true },
           { name: '🛠️ Service Interested', value: String(formattedService), inline: true },
+          ...(formattedApp ? [{ name: 'App', value: formattedApp, inline: true }] : []),
           { name: '💬 Message / Requirement', value: String(message || '*(No message provided)*'), inline: false }
         ],
         footer: { text: 'Smartgem Technologies Notification System' },

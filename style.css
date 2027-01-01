@@ -833,6 +833,8 @@ a { text-decoration: none; color: inherit; }
   border: 1px solid #d1fae5;
 }
 .spf-icon svg { width: 36px; height: 36px; }
+#project-web-desktop-browser { scroll-margin-top: 80px; }
+.web-desktop-icon { background: var(--slate-900); }
 .spf-icon img,
 .spf-icon-img {
   width: 48px;
@@ -921,6 +923,21 @@ a { text-decoration: none; color: inherit; }
   font-size: 0.85rem;
   color: var(--slate-700);
   line-height: 1.5;
+}
+.browser-highlights {
+  list-style: none;
+  color: var(--slate-600);
+  font-size: 0.87rem;
+  column-gap: 24px;
+}
+.browser-highlights strong { color: var(--slate-900); }
+.browser-play-status {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-50);
+  color: var(--blue-900);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 .highlight-icon {
   font-size: 1rem;
@@ -1098,7 +1115,7 @@ a { text-decoration: none; color: inherit; }
   font-size: 0.82rem;
   color: var(--slate-500);
 }
-.spf-android strong { color: var(--brand); }
+
 .software-cta-banner {
   margin-top: 40px;
   background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 60%, #0f3fa8 100%);
